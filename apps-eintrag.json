@@ -1,0 +1,12 @@
+{
+  "_hinweis": "Eintrag fuer das App-Register (Rosenweg/Website apps-register.json, Abschnitt 'apps', Schluessel = 'app'). Erst damit nimmt die Anlage Releases dieses Repos an. Logo: assets/logo/rosenweg-anlagen-192.png nach www img/apps/rosenweg-anlagen.png.",
+  "app": "anlagen",
+  "name": "Rosenweg Anlagen",
+  "repo": "Rosenweg/rosenweg-anlagen",
+  "paket": "ch.rosenweg4303.anlagen",
+  "logo": "/img/apps/rosenweg-anlagen.png",
+  "reihenfolge": 100,
+  "text": "Haustechnik live: Solaranlage, Heizung und Enthärtung mit Werten und Schema.",
+  "fuer": "",
+  "technik": false
+}
