@@ -33,6 +33,24 @@ gerade nicht, die letzten Werte bleiben stehen.
 Eintrag im Protokoll. Der Heizstab ist nur eine Anzeige. Wer was sieht und schaltet, legt
 allein der Server fest (gleiche Rechte wie die Seite „Steuerung & Anlagen“).
 
+## Geräte
+
+Nach der Anmeldung gibt es neben „Anlagen“ den Bereich **„Geräte“** (Handy unten, Computer
+links): die Shelly-Geräte wie Lüfter Heizungsraum, Heizkessel oder Warmwasserpumpe, dazu
+Sensoren (Klima, Gasmelder, Bluetooth-Sensoren). So geht das auch auf den geteilten
+Telefonen, ohne die Shelly-App.
+
+- Die Liste zeigt je Gerät An/Aus und die Leistung, Sensoren ihre Messwerte. Wer schalten
+  darf, schaltet direkt in der Liste (mit Rückfrage).
+- Ein Tipp öffnet das Gerät: Zustand, Ein-/Ausschalten, weitere Teile (z. B. Licht mit
+  Helligkeit, Rollladen, Skripte für die Technik) und die **Zeitpläne** (Tage, Uhrzeit,
+  ein oder aus). Die Zeitpläne führt der Server aus, auch wenn die App zu ist; pausierte
+  Zeitpläne bleiben gespeichert. Höchstens 20 je Gerät.
+- Ohne Recht für ein Gerät sieht man nur den Zustand. Welche Geräte jemand sieht und
+  schalten darf, legt der Server über die Gruppen fest.
+- „Nicht erreichbar“: das Gerät antwortet gerade nicht. Messwerte, die älter als 24 Stunden
+  sind, stehen als „veraltet“.
+
 ## Aktualisieren
 
 Die App meldet neue Fassungen selbst („Neue Fassung verfügbar“). Auf den
