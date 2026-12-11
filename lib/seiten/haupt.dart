@@ -215,7 +215,7 @@ class _ListeAnsicht extends StatelessWidget {
       return RefreshIndicator(
         onRefresh: neuLaden,
         child: ListView(padding: const EdgeInsets.all(12), children: [
-          if (unten != null) unten!,
+          ?unten,
           for (final z in sortiert)
             Card(
               margin: const EdgeInsets.only(bottom: 8),
