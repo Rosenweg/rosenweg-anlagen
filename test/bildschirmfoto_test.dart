@@ -48,7 +48,7 @@ void main() {
     if (ziel != null) await schriften();
   });
 
-  Future<void> zeigen(WidgetTester t, Size groesse, {Phase? phase, bool angemeldet = true, bool technik = false, String? anlage, bool schema = false}) async {
+  Future<void> zeigen(WidgetTester t, Size groesse, {Phase? phase, bool angemeldet = true, bool technik = false, String? anlage, bool schema = false, List<String> geraete = const []}) async {
     t.view.physicalSize = groesse * 2;
     t.view.devicePixelRatio = 2;
     addTearDown(t.view.reset);
@@ -57,12 +57,17 @@ void main() {
     await s.starten();
     await t.pumpWidget(const SizedBox()); // sonst bleibt die Seite der vorigen Aufnahme (Navigator) stehen
     if (phase != null) s.phase = phase;
-    await t.pumpWidget(RepaintBoundary(child: RosenwegRahmen(sitzung: s, inhalt: (_) => Haupt(sitzung: s, quelle: a, angemeldet: angemeldet))));
+    await t.pumpWidget(RepaintBoundary(child: RosenwegRahmen(sitzung: s, inhalt: (_) => Haupt(sitzung: s, quelle: a, geraete: a.geraete, angemeldet: angemeldet))));
     await t.runAsync(() => precacheImage(appAngaben.logo!, t.element(find.byType(MaterialApp))));
     await t.runAsync(() => precacheImage(const AssetImage('assets/logo/rosenweg-anlagen-klein.png'), t.element(find.byType(MaterialApp))));
     await t.pumpAndSettle();
     if (anlage != null) {
       await t.tap(find.text(anlage));
+      await t.pumpAndSettle();
+    }
+    // Bereich Geraete, dann der Reihe nach antippen (leer = nur die Liste)
+    for (final g in geraete) {
+      await t.tap(find.text(g).last);
       await t.pumpAndSettle();
     }
     if (schema) {
@@ -84,6 +89,14 @@ void main() {
     await foto(t, 'rosenweg-anlagen-station.png');
     await zeigen(t, const Size(1200, 800), technik: true, anlage: 'Heizung');
     await foto(t, 'rosenweg-anlagen-station-heizung.png');
+    await zeigen(t, const Size(412, 860), geraete: ['Geräte']);
+    await foto(t, 'rosenweg-anlagen-handy-geraete.png');
+    await zeigen(t, const Size(412, 860), geraete: ['Geräte', 'Lüfter Heizungsraum']);
+    await foto(t, 'rosenweg-anlagen-handy-geraet.png');
+    await zeigen(t, const Size(412, 860), technik: true, geraete: ['Geräte', 'BLU-Sensoren Heizungsraum']);
+    await foto(t, 'rosenweg-anlagen-handy-sensoren.png');
+    await zeigen(t, const Size(1200, 800), technik: true, geraete: ['Geräte']);
+    await foto(t, 'rosenweg-anlagen-station-geraete.png');
     await zeigen(t, const Size(412, 860), angemeldet: false);
     await foto(t, 'rosenweg-anlagen-ohne-anmeldung.png');
     await zeigen(t, const Size(412, 860), phase: Phase.abgemeldet);

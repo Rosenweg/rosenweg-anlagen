@@ -5,8 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:rosenweg_basis/rosenweg_basis.dart';
 
 import '../daten.dart';
+import '../geraete/quelle.dart';
 import '../quelle.dart';
 import 'detail.dart';
+import 'geraete.dart';
 import 'werte.dart';
 
 /// Die App: Uebersicht der Anlagen und je Anlage Werte und Schema.
@@ -18,13 +20,27 @@ import 'werte.dart';
 ///
 /// Handy: Uebersicht, ein Tipp oeffnet die Anlage (Reiter Werte/Schema).
 /// Desktop (ab 840 px): Liste links, breites Schema rechts (wie anlagen.html).
+///
+/// Angemeldet gibt es zwei Bereiche: „Anlagen“ und „Geräte“ (schaltbare
+/// Geraete mit Zeitplaenen, [GeraeteSeite]); Handy mit Navigation unten,
+/// Desktop links. Ohne Anmeldung nur die Anlagen.
 class Haupt extends StatefulWidget {
-  const Haupt({super.key, required this.sitzung, this.angemeldet = true, this.quelle, this.aktualisierung = const Duration(seconds: 20)});
+  const Haupt({
+    super.key,
+    required this.sitzung,
+    this.angemeldet = true,
+    this.quelle,
+    this.geraete,
+    this.aktualisierung = const Duration(seconds: 20),
+  });
   final RosenwegSitzung sitzung;
   final bool angemeldet;
 
   /// Fuer Tests und Vorfuehrdaten; sonst die Kern-API ([HttpAnlagenQuelle]).
   final AnlagenQuelle? quelle;
+
+  /// Fuer Tests und Vorfuehrdaten; sonst die Kern-API ([HttpGeraeteQuelle]).
+  final GeraeteQuelle? geraete;
 
   /// Wie oft die Liste neu geladen wird (die Seite: 20 s).
   final Duration aktualisierung;
@@ -35,6 +51,8 @@ class Haupt extends StatefulWidget {
 
 class _HauptState extends State<Haupt> with WidgetsBindingObserver {
   late final AnlagenQuelle _quelle = widget.quelle ?? _echteQuelle();
+  late final GeraeteQuelle _geraete = widget.geraete ?? HttpGeraeteQuelle(widget.sitzung.api);
+  final _geraeteNeu = ValueNotifier(0);
   AnlagenListe? _liste;
   Object? _fehler;
   Timer? _uhr;
@@ -63,6 +81,7 @@ class _HauptState extends State<Haupt> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _uhr?.cancel();
+    _geraeteNeu.dispose();
     super.dispose();
   }
 
@@ -102,13 +121,31 @@ class _HauptState extends State<Haupt> with WidgetsBindingObserver {
         if (!widget.angemeldet)
           TextButton.icon(onPressed: s.anmeldungZeigen, icon: const Icon(Icons.login), label: const Text('Anmelden'))
         else
-          IconButton(tooltip: 'Neu laden', onPressed: _laden, icon: const Icon(Icons.refresh)),
+          IconButton(
+            tooltip: 'Neu laden',
+            onPressed: () {
+              _laden();
+              _geraeteNeu.value++;
+            },
+            icon: const Icon(Icons.refresh),
+          ),
         _Menue(sitzung: s, angemeldet: widget.angemeldet),
       ],
       sitzung: widget.angemeldet ? s : null,
       untertitel: 'Steuerung & Anlagen',
       maxBreite: null,
-      inhalt: _inhalt(context),
+      inhalt: widget.angemeldet ? null : _inhalt(context),
+      ziele: widget.angemeldet
+          ? [
+              GeruestZiel(titel: 'Anlagen', symbol: Icons.solar_power_outlined, gewaehltSymbol: Icons.solar_power, seite: _inhalt),
+              GeruestZiel(
+                titel: 'Geräte',
+                symbol: Icons.toggle_off_outlined,
+                gewaehltSymbol: Icons.toggle_on,
+                seite: (_) => GeraeteSeite(quelle: _geraete, aktualisierung: widget.aktualisierung, neuLaden: _geraeteNeu),
+              ),
+            ]
+          : const [],
     );
   }
 
@@ -178,7 +215,7 @@ class _ListeAnsicht extends StatelessWidget {
       return RefreshIndicator(
         onRefresh: neuLaden,
         child: ListView(padding: const EdgeInsets.all(12), children: [
-          if (unten != null) unten!,
+          ?unten,
           for (final z in sortiert)
             Card(
               margin: const EdgeInsets.only(bottom: 8),

@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:rosenweg_basis/rosenweg_basis.dart';
 
 import 'daten.dart';
+import 'geraete/attrappe.dart';
 import 'quelle.dart';
 
 /// Antwortet wie die Kern-API (`/api/anlagen`), mit erfundenen Werten.
@@ -25,6 +26,9 @@ class Attrappe implements AnlagenQuelle {
 
   /// Erzwungener Fehler fuer die naechste Abfrage der Liste (Tests).
   Object? listenFehler;
+
+  /// Vorfuehr-Geraete (`/api/geraete`) mit denselben Rechten.
+  late final geraete = GeraeteAttrappe(technik: technik);
 
   final _stroeme = <String, StreamController<Stand>>{};
   var _ww = false;

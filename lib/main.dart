@@ -17,7 +17,7 @@ void main() {
   final a = attrappe ? Attrappe() : null;
   rosenwegStarten(
     appAngaben,
-    (sitzung) => Haupt(sitzung: sitzung, quelle: a),
+    (sitzung) => Haupt(sitzung: sitzung, quelle: a, geraete: a?.geraete),
     ohneAnmeldung: (sitzung) => Haupt(sitzung: sitzung, angemeldet: false, quelle: a?.offen()),
     sitzung: a != null ? RosenwegSitzung(appAngaben, transport: a.transport) : null,
   );
