@@ -37,6 +37,7 @@ class Geraet {
     this.zeitplaene,
     this.ueber = '',
     this.komponenten = const [],
+    this.hauptschalterKey,
   });
 
   factory Geraet.aus(Object? j) {
@@ -55,6 +56,7 @@ class Geraet {
       zeitplaene: m.containsKey('zeitplaene') ? [for (final z in _liste(m['zeitplaene'])) Zeitplan.aus(z)] : null,
       ueber: _text(m['ueber']),
       komponenten: [for (final k in _liste(m['komponenten'])) Komponente.aus(k)],
+      hauptschalterKey: m['hauptschalter'] is String ? m['hauptschalter'] as String : null,
     );
   }
 
@@ -76,6 +78,17 @@ class Geraet {
   /// Teile des Geraets (Schalter, Licht, Rollladen, Messwerte, BLE-Geraete,
   /// Skripte), von der API sinnvoll vorsortiert.
   final List<Komponente> komponenten;
+
+  /// `hauptschalter` der API (`switch:<kanal>` bei Schaltern, sonst null).
+  final String? hauptschalterKey;
+
+  /// Die Komponente, die dem Hauptschalter (`an`) entspricht: nach
+  /// `hauptschalter`; fehlt das Feld (aeltere API), `switch:0`.
+  Komponente? get hauptschalter {
+    if (!mitHauptschalter) return null;
+    final key = hauptschalterKey ?? 'switch:0';
+    return komponenten.where((k) => k.art == KomponentenArt.schalter && k.key == key).firstOrNull;
+  }
 
   /// Hat einen Hauptschalter (`an`) und Zeitplaene.
   bool get mitHauptschalter => typ != GeraeteTyp.sensor;
@@ -134,6 +147,7 @@ class Geraet {
         zeitplaene: zeitplaene ?? this.zeitplaene,
         ueber: ueber,
         komponenten: komponenten,
+        hauptschalterKey: hauptschalterKey,
       );
 
   // Gleich = dasselbe Geraet (Auswahl in der Liste bleibt beim Nachladen).

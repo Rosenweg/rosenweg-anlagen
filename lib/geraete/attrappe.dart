@@ -30,7 +30,7 @@ class GeraeteAttrappe implements GeraeteQuelle {
   final _geraete = <String, Map<String, Object?>>{
     'luefter-heizraum-r9': {
       'id': 'luefter-heizraum-r9', 'name': 'Lüfter Heizungsraum', 'haus': 'r9', 'ort': 'Heizungsraum',
-      'typ': 'schalter', 'an': true, 'leistung_w': 38.0, 'erreichbar': true, 'gruppe': 'r9', 'ueber': 'shelly',
+      'typ': 'schalter', 'an': true, 'leistung_w': 38.0, 'erreichbar': true, 'gruppe': 'r9', 'ueber': 'shelly', 'hauptschalter': 'switch:0',
       'komponenten': [
         {'key': 'switch:0', 'art': 'schalter', 'name': 'Lüfter', 'bedienbar': true, 'an': true, 'leistung_w': 38.0, 'energie_kwh': 112.4, 'temperatur_c': 41.2},
         {'key': 'script:1', 'art': 'skript', 'name': 'Nachlauf', 'bedienbar': true, 'laeuft': true, 'fehler': null, 'technik': true},

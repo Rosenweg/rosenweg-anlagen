@@ -72,6 +72,17 @@ void main() {
       expect(k[4].art, KomponentenArt.unbekannt);
       expect(Komponente.aus({'art': 'messwert', 'groesse': 'gas_alarm', 'wert': true}).alarm, isTrue);
       expect(Komponente.aus({'art': 'messwert', 'groesse': 'gas_sensor', 'wert': 'normal'}).wertText, 'normal');
+      expect(g.hauptschalter, isNull);
+      // hauptschalter der API; ohne das Feld switch:0
+      final kanal1 = Geraet.aus({
+        'id': 'x', 'typ': 'schalter', 'hauptschalter': 'switch:1',
+        'komponenten': [
+          {'key': 'switch:0', 'art': 'schalter'},
+          {'key': 'switch:1', 'art': 'schalter'},
+        ],
+      });
+      expect(kanal1.hauptschalter!.key, 'switch:1');
+      expect(Geraet.aus({...{'id': 'x', 'typ': 'schalter'}, 'komponenten': [{'key': 'switch:0', 'art': 'schalter'}]}).hauptschalter!.key, 'switch:0');
       // ohne komponenten (alte API) bleibt alles wie vorher
       expect(Geraet.aus({'id': 'x', 'an': true, 'erreichbar': true}).komponenten, isEmpty);
     });

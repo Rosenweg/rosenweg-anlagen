@@ -417,7 +417,7 @@ class _GeraetDetailState extends State<GeraetDetail> {
     // Der Hauptschalter steht schon in der Zustandskarte (mit seinen Messungen)
     final teile = [
       for (final k in g.komponenten)
-        if (!(g.mitHauptschalter && _hauptschalter(g) == k)) k,
+        if (!identical(g.hauptschalter, k)) k,
     ];
     return ListView(padding: const EdgeInsets.all(12), children: [
       if (breit) Text(g.name, style: t.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
@@ -446,10 +446,6 @@ class _GeraetDetailState extends State<GeraetDetail> {
     ]);
   }
 
-  /// Die Schalter-Komponente, die dem Hauptschalter entspricht (`switch:0`).
-  static Komponente? _hauptschalter(Geraet g) =>
-      g.komponenten.where((k) => k.art == KomponentenArt.schalter && k.key == 'switch:0').firstOrNull;
-
   Widget _zustandKarte(Geraet g) {
     final t = Theme.of(context).textTheme;
     final f = Theme.of(context).colorScheme;
@@ -467,7 +463,7 @@ class _GeraetDetailState extends State<GeraetDetail> {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(g.zustandText, style: t.headlineSmall?.copyWith(color: farbe, fontWeight: FontWeight.w600)),
                 if (g.erreichbar && g.leistungText != null) Text('Leistung ${g.leistungText}', style: t.bodyMedium),
-                if (_hauptschalter(g) case final h? when g.erreichbar && (h.energieKwh != null || h.temperaturC != null))
+                if (g.hauptschalter case final h? when g.erreichbar && (h.energieKwh != null || h.temperaturC != null))
                   Text(
                     [
                       if (h.energieKwh != null) 'Energie ${Komponente.zahlText(h.energieKwh!, 'kWh')}',
