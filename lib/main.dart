@@ -13,6 +13,12 @@ import 'seiten/haupt.dart';
 /// Die Solaranlage ist ohne Anmeldung sichtbar: die App startet auch ohne
 /// Anmeldung ([Haupt] mit `angemeldet: false`); „Anmelden“ schaltet Heizung,
 /// Enthaertung und die Werte je Wohnung frei (die API entscheidet).
+///
+/// push: Grundlage fuer Meldungen ueber FCM, sonst eigene Verbindung
+/// (rosenweg_basis docs/push.md; Entscheid Stefan 22.12.2026: nur vorbereiten).
+/// Die App meldet ihr Geraet an; der Server schickt fuer die Anlagen noch
+/// nichts, und es gibt noch keine Abfrage im Hintergrund – Stoermeldungen
+/// (Heizung, Solar, Enthaertung) folgen. In der Attrappe nie.
 void main() {
   final a = attrappe ? Attrappe() : null;
   rosenwegStarten(
@@ -20,5 +26,6 @@ void main() {
     (sitzung) => Haupt(sitzung: sitzung, quelle: a, geraete: a?.geraete),
     ohneAnmeldung: (sitzung) => Haupt(sitzung: sitzung, angemeldet: false, quelle: a?.offen()),
     sitzung: a != null ? RosenwegSitzung(appAngaben, transport: a.transport) : null,
+    push: a != null ? null : RosenwegPush(),
   );
 }
