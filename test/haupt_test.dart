@@ -114,7 +114,7 @@ void main() {
     expect(find.text('Solaranlage Rosenweg 9'), findsOneWidget);
     expect(find.text('Heizung Rosenweg 9'), findsNothing);
     expect(find.text('Anmelden'), findsOneWidget);
-    expect(find.textContaining('Mit Anmeldung siehst du auch Heizung'), findsOneWidget);
+    expect(find.textContaining('Mit Anmeldung sehen Sie auch Heizung'), findsOneWidget);
     await t.tap(find.text('Solaranlage Rosenweg 9'));
     await t.pumpAndSettle();
     expect(find.text('Werte pro Wohnung nach Anmeldung.'), findsOneWidget);

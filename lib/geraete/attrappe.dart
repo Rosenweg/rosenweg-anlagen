@@ -123,7 +123,7 @@ class GeraeteAttrappe implements GeraeteQuelle {
 
   Map<String, Object?> _mitRecht(String id) {
     final g = _gefunden(id);
-    if (!_darf(g)) throw KeineBerechtigung('Dieses Gerät darfst du nicht schalten.');
+    if (!_darf(g)) throw KeineBerechtigung('Dieses Gerät dürfen Sie nicht schalten.');
     return g;
   }
 
@@ -165,7 +165,7 @@ class GeraeteAttrappe implements GeraeteQuelle {
     if (g['typ'] == 'sensor') throw ApiFehler(400, 'Dieses Gerät lässt sich nicht bedienen.');
     final k = (g['komponenten'] as List<Object?>? ?? const []).cast<Map<String, Object?>>().where((k) => k['key'] == key).firstOrNull;
     if (k == null || (k['technik'] == true && !technik)) throw ApiFehler(404, 'Diesen Teil des Geräts gibt es nicht.');
-    if (k['bedienbar'] != true || !_darf(g)) throw KeineBerechtigung('Das darfst du nicht bedienen.');
+    if (k['bedienbar'] != true || !_darf(g)) throw KeineBerechtigung('Das dürfen Sie nicht bedienen.');
     final f = schaltFehler;
     if (f != null) {
       schaltFehler = null;

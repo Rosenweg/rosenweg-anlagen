@@ -98,7 +98,7 @@ class _GeraeteSeiteState extends State<GeraeteSeite> with WidgetsBindingObserver
       return const LadeAnzeige(text: 'Lade Geräte …');
     }
     if (l.isEmpty) {
-      return ListView(padding: const EdgeInsets.all(16), children: const [Text('Für dich ist kein Gerät freigegeben.')]);
+      return ListView(padding: const EdgeInsets.all(16), children: const [Text('Für Sie ist kein Gerät freigegeben.')]);
     }
     return Column(children: [
       if (_fehler case final f?) Padding(padding: const EdgeInsets.all(8), child: Hinweis(fehlerFuerPerson(f).text, art: HinweisArt.warnung)),
@@ -397,7 +397,7 @@ class _GeraetDetailState extends State<GeraetDetail> {
 
   Widget _fehlerAnzeige(Object e) {
     if (e is KeineBerechtigung || (e is ApiFehler && e.status == 403)) {
-      return const Padding(padding: EdgeInsets.all(16), child: Text('Für dieses Gerät bist du nicht freigeschaltet.'));
+      return const Padding(padding: EdgeInsets.all(16), child: Text('Für dieses Gerät sind Sie nicht freigeschaltet.'));
     }
     if (e is ApiFehler && e.status == 404) {
       return const Padding(padding: EdgeInsets.all(16), child: Text('Dieses Gerät gibt es nicht (mehr).'));
@@ -496,7 +496,7 @@ class _GeraetDetailState extends State<GeraetDetail> {
           ] else
             Padding(
               padding: const EdgeInsets.only(top: 12),
-              child: Text('Nur Anzeige: Schalten ist für deine Gruppe nicht freigegeben.', style: t.bodySmall?.copyWith(color: f.onSurfaceVariant)),
+              child: Text('Nur Anzeige: Schalten ist für Ihre Gruppe nicht freigegeben.', style: t.bodySmall?.copyWith(color: f.onSurfaceVariant)),
             ),
         ]),
       ),

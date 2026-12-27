@@ -118,7 +118,7 @@ void main() {
       }),
       'DELETE /api/geraete/luefter-heizraum-r9/zeitplaene/z2': (status: 200, json: {'ok': true}),
       'POST /api/geraete/heizkessel-r9/schalten': (status: 502, json: {'error': 'Der Heizkessel antwortet nicht.'}),
-      'POST /api/geraete/licht-uv-r2/schalten': (status: 403, json: {'error': 'Dieses Gerät darfst du nicht schalten.'}),
+      'POST /api/geraete/licht-uv-r2/schalten': (status: 403, json: {'error': 'Dieses Gerät dürfen Sie nicht schalten.'}),
       'POST /api/geraete/werkstatt-r9/komponenten/cover%3A0': (status: 200, json: {'ok': true}),
     });
     final q = HttpGeraeteQuelle(RosenwegApi(w));
@@ -284,7 +284,7 @@ void main() {
     await zuGeraeten(t);
     await t.tap(find.text('Licht R2 Elektro UV'));
     await t.pumpAndSettle();
-    expect(find.text('Nur Anzeige: Schalten ist für deine Gruppe nicht freigegeben.'), findsOneWidget);
+    expect(find.text('Nur Anzeige: Schalten ist für Ihre Gruppe nicht freigegeben.'), findsOneWidget);
     expect(find.textContaining('Das Gerät antwortet nicht.'), findsOneWidget);
     expect(find.text('Einschalten'), findsNothing);
     expect(find.text('Zeitpläne'), findsNothing);

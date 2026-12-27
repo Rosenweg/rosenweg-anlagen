@@ -181,7 +181,7 @@ class _AnlageDetailState extends State<AnlageDetail> {
       );
     }
     if (e is KeineBerechtigung || (e is ApiFehler && e.status == 403)) {
-      return const Padding(padding: EdgeInsets.all(16), child: Text('Für diese Anlage bist du nicht freigeschaltet.'));
+      return const Padding(padding: EdgeInsets.all(16), child: Text('Für diese Anlage sind Sie nicht freigeschaltet.'));
     }
     if (e is ApiFehler && e.status == 404) {
       return const Padding(padding: EdgeInsets.all(16), child: Text('Diese Anlage gibt es nicht (mehr).'));
