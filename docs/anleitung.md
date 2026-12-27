@@ -10,8 +10,8 @@ Bereich „Rosenweg“).
 
 ## Anmelden
 
-Die Solaranlage siehst du auch ohne Anmeldung. Mit „Anmelden“ kommen Heizung,
-Enthärtung und die Werte je Wohnung dazu (soweit deine Gruppe freigeschaltet ist).
+Die Solaranlage sehen Sie auch ohne Anmeldung. Mit „Anmelden“ kommen Heizung,
+Enthärtung und die Werte je Wohnung dazu (soweit Ihre Gruppe freigeschaltet ist).
 Beim Anmelden „Mit Rosenweg-Konto anmelden", die Rosenweg-Karte an den Leser
 halten oder den QR-Code mit dem Handy bestätigen. An den Stationen geht es ohne
 Eingabe (Domänenanmeldung). Auf den geteilten Telefonen meldet die Karte am

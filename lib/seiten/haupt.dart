@@ -160,12 +160,12 @@ class _HauptState extends State<Haupt> with WidgetsBindingObserver {
     final anmeldeHinweis = !l.angemeldet
         ? Padding(
             padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
-            child: Hinweis('Mit Anmeldung siehst du auch Heizung und Enthärtung.', art: HinweisArt.info),
+            child: Hinweis('Mit Anmeldung sehen Sie auch Heizung und Enthärtung.', art: HinweisArt.info),
           )
         : null;
     if (l.anlagen.isEmpty) {
       return ListView(padding: const EdgeInsets.all(16), children: [
-        Text(l.angemeldet ? 'Für deine Gruppe ist keine Anlage freigegeben.' : 'Bitte anmelden, um alle Anlagen zu sehen.'),
+        Text(l.angemeldet ? 'Für Ihre Gruppe ist keine Anlage freigegeben.' : 'Bitte anmelden, um alle Anlagen zu sehen.'),
         if (!l.angemeldet)
           Padding(
             padding: const EdgeInsets.only(top: 12),
@@ -285,7 +285,7 @@ class _Menue extends StatelessWidget {
             case 'ueber':
               await zeigeUeber(context, sitzung.app);
             case 'abmelden':
-              if (await frage(context, 'Abmelden?', 'Danach siehst du nur noch die Solaranlage.', ja: 'Abmelden')) {
+              if (await frage(context, 'Abmelden?', 'Danach sehen Sie nur noch die Solaranlage.', ja: 'Abmelden')) {
                 await sitzung.abmelden();
               }
           }
